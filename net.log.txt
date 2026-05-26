@@ -1,0 +1,72 @@
+
+[PART 1: Identify Network Information]
+Task 1.1: Check IP Address
+Run:
+ip a
+Guide Questions:
+What is your IP address? -10.0.2.15
+What is the name of your network interface? -Eth0
+
+Task 1.2: Check Gateway
+ip route
+Question:
+What is your default gateway? -default via 10.0.2.2
+
+[PART 2: Test Network Connectivity]
+Task 2.1: Ping a Website
+ping -c 4 google.com
+Questions:
+Did the request succeed? -Yes
+What is the average time? - time=7.12MS
+
+[PART 3: DNS and Network Path]
+
+
+Task 3.1: Convert Domain to IP
+nslookup google.com
+Question:
+What IP address is returned? -142.250.207.46
+
+Task 3.2: Trace Route
+traceroute google.com
+Question:
+How many hops does it take to reach Google? -30 hops
+
+[PART 4: Check Open Ports]
+Task 4: View Active Ports
+ss -tulnp
+Questions:
+List at least 2 open ports
+What service is running on those ports? -Local Address, Peer Address
+
+[PART 5: Network Scanning]
+Task 5: Scan a Target
+nmap scanme.nmap.org
+Questions:
+What ports are open?- 22/tcp , 80/tcp
+What services are detected?- -ssh , http
+
+[PART 6: Packet Capture] 
+Note: Use sudo if needed
+Task 6.1: List Interfaces
+tcpdump -D
+Question:
+What interface will you use? -eth0
+Task 6.2: Capture Traffic
+sudo tcpdump -i eth0
+(Replace eth0 with your interface)
+Let it run for 10–15 seconds, then press CTRL + C
+
+Questions:
+What kind of traffic did you see? -TCP, UDP, DNS, and ICMP traffic
+Did you observe any IP addresses? - Yes, source and destination IP addresses were visible.
+BONUS CHALLENGE (Optional)
+Try:
+nmap -sV scanme.nmap.org
+Question:
+What additional information did you get? - The version of the running services and software.
+PART 7: Focus Questions
+Answer briefly:
+Why do some commands require sudo? -So that you can have administrative privileges to access sensitive network informations.
+What is the importance of nmap in cybersecurity? -Nmap is used to discover hosts, detect open ports, identify services, and find possible security vulnerabilities in a network.
+How can tcpdump help in monitoring attacks? -Tcpdump captures and analyzes network traffic, helps to detect suspicious activity, unusual connections, or network attacks.
